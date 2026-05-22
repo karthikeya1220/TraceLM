@@ -8,9 +8,10 @@ import { MessageSquare, Sparkles } from "lucide-react";
 interface MessageListProps {
   messages: Message[];
   loading: boolean;
+  onSuggestionClick?: (val: string) => void;
 }
 
-export function MessageList({ messages, loading }: MessageListProps) {
+export function MessageList({ messages, loading, onSuggestionClick }: MessageListProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Auto scroll to bottom on new messages or loading state
@@ -25,9 +26,16 @@ export function MessageList({ messages, loading }: MessageListProps) {
     });
   }, [messages, loading]);
 
+  const suggestions = [
+    "Compare latency of gpt-4 vs gemini-1.5-pro",
+    "Analyze the token efficiency of Claude 3.5 Sonnet",
+    "Measure API trace errors and response rates",
+    "Explain LLM request profiling and observability"
+  ];
+
   if (messages.length === 0) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center p-8 text-center bg-zinc-950">
+      <div className="flex flex-1 flex-col items-center justify-center p-8 text-center bg-transparent max-w-2xl mx-auto">
         <div className="relative mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-900/60 shadow-lg backdrop-blur-md">
           <MessageSquare className="text-zinc-500" size={28} />
           <Sparkles className="absolute -top-1 -right-1 text-indigo-400 animate-pulse" size={16} />
@@ -35,9 +43,22 @@ export function MessageList({ messages, loading }: MessageListProps) {
         <h2 className="mb-2 text-lg font-semibold tracking-tight text-zinc-200">
           TraceLM Chat
         </h2>
-        <p className="max-w-md text-sm leading-relaxed text-zinc-500">
+        <p className="max-w-md text-sm leading-relaxed text-zinc-500 mb-8">
           Start a conversation below. All requests, responses, latencies, and token logs are captured asynchronously and recorded for analytics.
         </p>
+
+        {/* Quick Action Suggestions */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+          {suggestions.map((suggestion, idx) => (
+            <button
+              key={idx}
+              onClick={() => onSuggestionClick?.(suggestion)}
+              className="flex items-center text-left p-3.5 rounded-xl border border-zinc-900 bg-zinc-900/20 text-zinc-400 hover:border-indigo-500/30 hover:bg-indigo-500/5 hover:text-zinc-200 transition-all text-xs font-medium cursor-pointer shadow-sm"
+            >
+              <span>{suggestion}</span>
+            </button>
+          ))}
+        </div>
       </div>
     );
   }
@@ -45,7 +66,7 @@ export function MessageList({ messages, loading }: MessageListProps) {
   return (
     <div 
       ref={containerRef}
-      className="flex-1 overflow-y-auto bg-zinc-950 px-4 py-6 scrollbar-thin scrollbar-track-zinc-950 scrollbar-thumb-zinc-900"
+      className="flex-1 overflow-y-auto bg-transparent px-4 py-6 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-zinc-900"
     >
       <div className="mx-auto max-w-4xl divide-y divide-zinc-900/40">
         {messages.map((msg) => (

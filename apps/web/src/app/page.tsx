@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, Suspense } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { ConversationSidebar } from "../components/ConversationSidebar";
 import { MessageList } from "../components/MessageList";
@@ -9,6 +9,7 @@ import { useChat } from "../hooks/useChat";
 import { useConversations } from "../hooks/useConversations";
 
 function HomeContent() {
+  const [chatInputText, setChatInputText] = useState("");
   const {
     conversations,
     loading: conversationsLoading,
@@ -73,7 +74,7 @@ function HomeContent() {
   };
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-zinc-950 font-sans">
+    <div className="flex h-screen w-screen overflow-hidden bg-transparent font-sans">
       {/* Sidebar - Sessions List */}
       <ConversationSidebar
         conversations={conversations}
@@ -103,7 +104,11 @@ function HomeContent() {
         </header>
 
         {/* Message Feed */}
-        <MessageList messages={messages} loading={chatLoading} />
+        <MessageList 
+          messages={messages} 
+          loading={chatLoading} 
+          onSuggestionClick={setChatInputText}
+        />
 
         {/* Input Control Console */}
         <ChatInput
@@ -111,6 +116,8 @@ function HomeContent() {
           onCancel={cancel}
           loading={chatLoading}
           error={chatError}
+          text={chatInputText}
+          setText={setChatInputText}
         />
       </div>
     </div>

@@ -38,3 +38,9 @@ lerna-debug.log*
 
 # Docker/Compose local overrides
 docker-compose.override.yml
+
+# Exclude markdown documentation files except README
+*.md
+**/*.md
+!README.md
+!**/README.md

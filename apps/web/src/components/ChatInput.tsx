@@ -8,6 +8,8 @@ interface ChatInputProps {
   onCancel: () => void;
   loading: boolean;
   error: string | null;
+  text?: string;
+  setText?: (val: string) => void;
 }
 
 const PROVIDERS = [
@@ -16,8 +18,10 @@ const PROVIDERS = [
   { id: "gemini", name: "Google Gemini", models: ["gemini-1.5-pro", "gemini-1.5-flash"] }
 ];
 
-export function ChatInput({ onSend, onCancel, loading, error }: ChatInputProps) {
-  const [text, setText] = useState("");
+export function ChatInput({ onSend, onCancel, loading, error, text: outerText, setText: outerSetText }: ChatInputProps) {
+  const [internalText, setInternalText] = useState("");
+  const text = outerText !== undefined ? outerText : internalText;
+  const setText = outerSetText !== undefined ? outerSetText : setInternalText;
   const [providerIndex, setProviderIndex] = useState(0);
   const [modelIndex, setModelIndex] = useState(0);
   
@@ -61,7 +65,7 @@ export function ChatInput({ onSend, onCancel, loading, error }: ChatInputProps) 
   };
 
   return (
-    <div className="w-full border-t border-zinc-800 bg-zinc-950 p-4">
+    <div className="w-full border-t border-zinc-800 bg-zinc-950/80 backdrop-blur-md p-4">
       <div className="mx-auto max-w-4xl">
         {/* Error Alert */}
         {error && (

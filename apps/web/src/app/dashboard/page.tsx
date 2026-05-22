@@ -129,6 +129,26 @@ function DashboardContent() {
     return (
       <div className="relative w-full overflow-hidden">
         <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto">
+          {/* SVG Definitions for gradients */}
+          <defs>
+            <linearGradient id="grad-openai" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#10b981" stopOpacity="0.25"/>
+              <stop offset="100%" stopColor="#10b981" stopOpacity="0"/>
+            </linearGradient>
+            <linearGradient id="grad-claude" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#f97316" stopOpacity="0.25"/>
+              <stop offset="100%" stopColor="#f97316" stopOpacity="0"/>
+            </linearGradient>
+            <linearGradient id="grad-gemini" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#6366f1" stopOpacity="0.25"/>
+              <stop offset="100%" stopColor="#6366f1" stopOpacity="0"/>
+            </linearGradient>
+            <linearGradient id="grad-unknown" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#a1a1aa" stopOpacity="0.25"/>
+              <stop offset="100%" stopColor="#a1a1aa" stopOpacity="0"/>
+            </linearGradient>
+          </defs>
+
           {/* Horizontal Gridlines */}
           {gridYLines.map((ratio, idx) => {
             const yVal = minLat + ratio * (maxLat - minLat);
@@ -188,6 +208,8 @@ function DashboardContent() {
               (a, b) => uniqueTimestamps.indexOf(a.timestamp) - uniqueTimestamps.indexOf(b.timestamp)
             );
 
+            if (sortedPts.length === 0) return null;
+
             // Generate Path
             const pathD = sortedPts.reduce((acc, pt, idx) => {
               const x = getX(pt.timestamp);
@@ -195,8 +217,19 @@ function DashboardContent() {
               return idx === 0 ? `M ${x} ${y}` : `${acc} L ${x} ${y}`;
             }, "");
 
+            const firstX = getX(sortedPts[0].timestamp);
+            const lastX = getX(sortedPts[sortedPts.length - 1].timestamp);
+            const bottomY = chartHeight + paddingY;
+            const areaD = `${pathD} L ${lastX} ${bottomY} L ${firstX} ${bottomY} Z`;
+
             return (
               <g key={provider}>
+                {/* Glowing area fill under the line path */}
+                <path
+                  d={areaD}
+                  fill={`url(#grad-${providerKey})`}
+                  stroke="none"
+                />
                 {/* Under-glow line path (thicker and translucent) */}
                 <path
                   d={pathD}
@@ -324,7 +357,7 @@ function DashboardContent() {
   const totalTokens = tokenData?.byProvider.reduce((sum, item) => sum + item.count, 0) || 0;
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-zinc-950 font-sans">
+    <div className="flex h-screen w-screen overflow-hidden bg-transparent font-sans">
       {/* Sidebar Navigation */}
       <ConversationSidebar
         conversations={conversations}
@@ -336,7 +369,7 @@ function DashboardContent() {
       />
 
       {/* Main Panel Content */}
-      <div className="flex-1 overflow-y-auto bg-zinc-950 p-8 scrollbar-thin scrollbar-thumb-zinc-900">
+      <div className="flex-1 overflow-y-auto bg-transparent p-8 scrollbar-thin scrollbar-thumb-zinc-900">
         
         {/* Header Controls */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-b border-zinc-900 pb-6 mb-8">
@@ -413,7 +446,7 @@ function DashboardContent() {
               {summary ? summary.totalMessages.toLocaleString() : "—"}
             </div>
             <p className="text-[10px] text-zinc-500 mt-1.5 flex items-center gap-1.5 font-medium">
-              <Activity size={10} className="text-indigo-450 animate-pulse" />
+              <Activity size={10} className="text-indigo-400 animate-pulse" />
               Inference requests logged
             </p>
           </div>
@@ -431,7 +464,7 @@ function DashboardContent() {
               {summary ? summary.totalTokens.toLocaleString() : "—"}
             </div>
             <p className="text-[10px] text-zinc-500 mt-1.5 flex items-center gap-1.5 font-medium">
-              <Activity size={10} className="text-emerald-455 animate-pulse" />
+              <Activity size={10} className="text-emerald-400 animate-pulse" />
               Aggregate tokens processed
             </p>
           </div>
@@ -449,7 +482,7 @@ function DashboardContent() {
               {summary ? `${summary.averageLatency} ms` : "—"}
             </div>
             <p className="text-[10px] text-zinc-500 mt-1.5 flex items-center gap-1.5 font-medium">
-              <Activity size={10} className="text-orange-450 animate-pulse" />
+              <Activity size={10} className="text-orange-400 animate-pulse" />
               Mean generation time
             </p>
           </div>
@@ -467,7 +500,7 @@ function DashboardContent() {
               {summary ? `${summary.errorRate.toFixed(1)}%` : "—"}
             </div>
             <p className="text-[10px] text-zinc-500 mt-1.5 flex items-center gap-1.5 font-medium">
-              <Activity size={10} className="text-rose-450 animate-pulse" />
+              <Activity size={10} className="text-rose-400 animate-pulse" />
               API execution failures
             </p>
           </div>
