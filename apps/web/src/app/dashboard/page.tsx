@@ -401,73 +401,73 @@ function DashboardContent() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           
           {/* KPI Card 1: Total Messages */}
-          <div className="group relative rounded-2xl border border-zinc-800/80 bg-zinc-900/30 p-6 backdrop-blur-md transition-all hover:border-zinc-700/80 hover:shadow-lg hover:shadow-indigo-500/5">
+          <div className="group relative rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-700/80 hover:shadow-xl glass-glow-indigo">
             <div className="absolute top-0 right-0 h-16 w-16 bg-indigo-500/5 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-medium text-zinc-500 uppercase tracking-wider">Total Requests</span>
+              <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Total Requests</span>
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/15">
                 <MessageSquare size={15} />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-zinc-100">
+            <div className="text-2xl font-extrabold tracking-tight text-zinc-100">
               {summary ? summary.totalMessages.toLocaleString() : "—"}
             </div>
-            <p className="text-[10px] text-zinc-500 mt-1.5 flex items-center gap-1.5">
-              <Activity size={10} className="text-indigo-400" />
+            <p className="text-[10px] text-zinc-500 mt-1.5 flex items-center gap-1.5 font-medium">
+              <Activity size={10} className="text-indigo-450 animate-pulse" />
               Inference requests logged
             </p>
           </div>
 
           {/* KPI Card 2: Total Tokens */}
-          <div className="group relative rounded-2xl border border-zinc-800/80 bg-zinc-900/30 p-6 backdrop-blur-md transition-all hover:border-zinc-700/80 hover:shadow-lg hover:shadow-emerald-500/5">
+          <div className="group relative rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-700/80 hover:shadow-xl glass-glow-emerald">
             <div className="absolute top-0 right-0 h-16 w-16 bg-emerald-500/5 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-medium text-zinc-500 uppercase tracking-wider">Total Tokens</span>
+              <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Total Tokens</span>
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/15">
                 <Coins size={15} />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-zinc-100">
+            <div className="text-2xl font-extrabold tracking-tight text-zinc-100">
               {summary ? summary.totalTokens.toLocaleString() : "—"}
             </div>
-            <p className="text-[10px] text-zinc-500 mt-1.5 flex items-center gap-1.5">
-              <Activity size={10} className="text-emerald-400" />
+            <p className="text-[10px] text-zinc-500 mt-1.5 flex items-center gap-1.5 font-medium">
+              <Activity size={10} className="text-emerald-455 animate-pulse" />
               Aggregate tokens processed
             </p>
           </div>
 
           {/* KPI Card 3: Avg Latency */}
-          <div className="group relative rounded-2xl border border-zinc-800/80 bg-zinc-900/30 p-6 backdrop-blur-md transition-all hover:border-zinc-700/80 hover:shadow-lg hover:shadow-orange-500/5">
+          <div className="group relative rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-700/80 hover:shadow-xl glass-glow-orange">
             <div className="absolute top-0 right-0 h-16 w-16 bg-orange-500/5 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-medium text-zinc-500 uppercase tracking-wider">Avg Latency</span>
+              <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Avg Latency</span>
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/15">
                 <Clock size={15} />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-zinc-100">
+            <div className="text-2xl font-extrabold tracking-tight text-zinc-100">
               {summary ? `${summary.averageLatency} ms` : "—"}
             </div>
-            <p className="text-[10px] text-zinc-500 mt-1.5 flex items-center gap-1.5">
-              <Activity size={10} className="text-orange-400" />
+            <p className="text-[10px] text-zinc-500 mt-1.5 flex items-center gap-1.5 font-medium">
+              <Activity size={10} className="text-orange-450 animate-pulse" />
               Mean generation time
             </p>
           </div>
 
           {/* KPI Card 4: Error Rate */}
-          <div className="group relative rounded-2xl border border-zinc-800/80 bg-zinc-900/30 p-6 backdrop-blur-md transition-all hover:border-zinc-700/80 hover:shadow-lg hover:shadow-rose-500/5">
+          <div className="group relative rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-700/80 hover:shadow-xl glass-glow-rose">
             <div className="absolute top-0 right-0 h-16 w-16 bg-rose-500/5 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-medium text-zinc-500 uppercase tracking-wider">Error Rate</span>
+              <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Error Rate</span>
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/15">
                 <AlertTriangle size={15} />
               </div>
             </div>
-            <div className="text-2xl font-bold tracking-tight text-zinc-100">
+            <div className="text-2xl font-extrabold tracking-tight text-zinc-100">
               {summary ? `${summary.errorRate.toFixed(1)}%` : "—"}
             </div>
-            <p className="text-[10px] text-zinc-500 mt-1.5 flex items-center gap-1.5">
-              <Activity size={10} className="text-rose-400" />
+            <p className="text-[10px] text-zinc-500 mt-1.5 flex items-center gap-1.5 font-medium">
+              <Activity size={10} className="text-rose-450 animate-pulse" />
               API execution failures
             </p>
           </div>

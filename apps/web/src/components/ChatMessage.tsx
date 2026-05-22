@@ -52,10 +52,10 @@ export function ChatMessage({ role, content, createdAt }: ChatMessageProps) {
             <span className="text-[10px] text-zinc-500">{formattedTime}</span>
           </div>
 
-          <div className={`relative group rounded-2xl border px-4 py-3 shadow-md text-sm leading-relaxed transition-all
+          <div className={`relative group rounded-2xl border px-5 py-3.5 shadow-md text-sm leading-relaxed transition-all duration-300
             ${isUser
-              ? "rounded-tr-none border-indigo-600 bg-indigo-600 text-white"
-              : "rounded-tl-none border-zinc-800/80 bg-zinc-950/70 text-zinc-300 backdrop-blur-md"
+              ? "rounded-tr-none border-indigo-500/30 bg-gradient-to-br from-indigo-600 to-indigo-700 text-white shadow-[0_4px_16px_rgba(99,102,241,0.18)]"
+              : "rounded-tl-none border-zinc-800/80 bg-gradient-to-b from-zinc-900/50 to-zinc-950/80 text-zinc-300 backdrop-blur-md hover:border-zinc-700/60 shadow-[0_4px_16px_rgba(0,0,0,0.2)]"
             }`}
           >
             {/* Copy Button */}

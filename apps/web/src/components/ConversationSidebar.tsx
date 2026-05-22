@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Conversation } from "../hooks/useConversations";
 import { MessageSquare, Plus, Trash2, Search, BarChart3, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 interface ConversationSidebarProps {
   conversations: Conversation[];
@@ -24,6 +25,8 @@ export function ConversationSidebar({
 }: ConversationSidebarProps) {
   const [search, setSearch] = useState("");
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const pathname = usePathname();
+  const isDashboard = pathname === "/dashboard";
 
   const filtered = conversations.filter((c) =>
     (c.title || "Untitled Chat").toLowerCase().includes(search.toLowerCase())
@@ -60,7 +63,11 @@ export function ConversationSidebar({
         {/* Dashboard Link */}
         <Link 
           href="/dashboard"
-          className="flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900/40 text-zinc-400 hover:border-zinc-700 hover:text-indigo-400 transition-all shadow-sm"
+          className={`flex h-8 w-8 items-center justify-center rounded-xl border transition-all shadow-sm
+            ${isDashboard 
+              ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-400 shadow-[0_0_10px_rgba(99,102,241,0.15)]" 
+              : "border-zinc-800 bg-zinc-900/40 text-zinc-400 hover:border-zinc-700 hover:text-indigo-400"
+            }`}
           title="Analytics Dashboard"
         >
           <BarChart3 size={15} />
@@ -117,10 +124,10 @@ export function ConversationSidebar({
                 <div
                   key={chat.id}
                   onClick={() => onSelect(chat.id)}
-                  className={`group relative flex items-center justify-between rounded-xl px-3.5 py-3 cursor-pointer transition-all border
+                  className={`group relative flex items-center justify-between rounded-xl px-3.5 py-3 cursor-pointer transition-all duration-200 border
                     ${isActive
-                      ? "border-zinc-800 bg-zinc-900/80 text-zinc-100 shadow-sm"
-                      : "border-transparent text-zinc-400 hover:bg-zinc-900/30 hover:text-zinc-200"
+                      ? "border-indigo-500/20 bg-indigo-500/5 text-indigo-200 shadow-[0_2px_12px_rgba(99,102,241,0.04)]"
+                      : "border-transparent text-zinc-400 hover:bg-zinc-900/40 hover:text-zinc-200"
                     }`}
                 >
                   <div className="flex items-center gap-2.5 overflow-hidden pr-6">

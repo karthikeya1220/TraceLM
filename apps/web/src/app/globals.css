@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --accent-glow: radial-gradient(125% 125% at 50% 10%, #09090b 40%, #6366f1 100%);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Premium Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Selection Glows */
+::selection {
+  background-color: rgba(99, 102, 241, 0.25);
+  color: #c7d2fe;
+}
+
+/* Micro-Animations & Glow Effects */
+.glass-glow-indigo {
+  box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.12);
+}
+
+.glass-glow-emerald {
+  box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.12);
+}
+
+.glass-glow-orange {
+  box-shadow: 0 0 40px -10px rgba(249, 115, 22, 0.12);
+}
+
+.glass-glow-rose {
+  box-shadow: 0 0 40px -10px rgba(244, 63, 94, 0.12);
+}
+
+/* Typing bounce micro-animation */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    box-shadow: 0 0 15px 0px rgba(99, 102, 241, 0.1);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 25px 5px rgba(99, 102, 241, 0.2);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
 }

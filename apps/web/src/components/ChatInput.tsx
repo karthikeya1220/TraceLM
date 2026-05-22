@@ -117,7 +117,7 @@ export function ChatInput({ onSend, onCancel, loading, error }: ChatInputProps) 
           </div>
 
           {/* Main Input Box */}
-          <div className="relative flex items-end rounded-2xl border border-zinc-800 bg-zinc-900/60 p-2 focus-within:border-indigo-500/80 focus-within:ring-1 focus-within:ring-indigo-500/20 transition-all">
+          <div className="relative flex items-end rounded-2xl border border-zinc-800 bg-zinc-900/40 p-2 focus-within:border-indigo-500/80 focus-within:ring-1 focus-within:ring-indigo-500/10 focus-within:shadow-[0_0_20px_rgba(99,102,241,0.06)] hover:border-zinc-700 transition-all duration-300">
             <textarea
               ref={textareaRef}
               rows={1}
@@ -143,9 +143,9 @@ export function ChatInput({ onSend, onCancel, loading, error }: ChatInputProps) 
                 <button
                   type="submit"
                   disabled={!text.trim()}
-                  className={`flex h-8 w-8 items-center justify-center rounded-xl text-white transition-all shadow-md
+                  className={`flex h-8 w-8 items-center justify-center rounded-xl text-white transition-all duration-200 shadow-md
                     ${text.trim()
-                      ? "bg-indigo-600 hover:bg-indigo-500 hover:scale-105 cursor-pointer"
+                      ? "bg-gradient-to-br from-indigo-500 to-indigo-600 hover:from-indigo-400 hover:to-indigo-500 hover:scale-105 hover:shadow-lg hover:shadow-indigo-500/25 active:scale-95 cursor-pointer"
                       : "bg-zinc-800 text-zinc-500 cursor-not-allowed"
                     }`}
                   aria-label="Send message"
