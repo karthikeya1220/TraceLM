@@ -81,6 +81,8 @@ export class OpenAIProvider extends BaseProvider {
       resolveMetadata = resolve;
       rejectMetadata = reject;
     });
+    // Prevent UnhandledPromiseRejection if stream creation/connection fails before return
+    metadataPromise.catch(() => {});
 
     try {
       const responseStream = await this.client.chat.completions.create({

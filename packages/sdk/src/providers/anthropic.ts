@@ -89,6 +89,8 @@ export class AnthropicProvider extends BaseProvider {
       resolveMetadata = resolve;
       rejectMetadata = reject;
     });
+    // Prevent UnhandledPromiseRejection if stream creation/connection fails before return
+    metadataPromise.catch(() => {});
 
     try {
       const systemMessage = messages.find((m) => m.role === "system")?.content;

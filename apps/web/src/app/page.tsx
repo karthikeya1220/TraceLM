@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, Suspense } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 import { ConversationSidebar } from "../components/ConversationSidebar";
 import { MessageList } from "../components/MessageList";
 import { ChatInput } from "../components/ChatInput";
 import { useChat } from "../hooks/useChat";
 import { useConversations } from "../hooks/useConversations";
 
-export default function Home() {
+function HomeContent() {
   const {
     conversations,
     loading: conversationsLoading,
@@ -26,23 +27,37 @@ export default function Home() {
     clearChat,
   } = useChat();
 
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const queryId = searchParams.get("id");
+
   // Load conversations on component mount
   useEffect(() => {
     fetchConversations();
   }, [fetchConversations]);
 
+  // Sync conversation ID from query params
+  useEffect(() => {
+    if (queryId && queryId !== conversationId) {
+      fetchMessages(queryId);
+    } else if (!queryId && conversationId) {
+      clearChat();
+    }
+  }, [queryId, conversationId, fetchMessages, clearChat]);
+
   const handleSelectConversation = (id: string) => {
-    fetchMessages(id);
+    router.push(`/?id=${id}`);
   };
 
   const handleNewConversation = () => {
     clearChat();
+    router.push("/");
   };
 
   const handleDeleteConversation = async (id: string) => {
     const success = await deleteConversation(id);
     if (success && id === conversationId) {
-      clearChat();
+      handleNewConversation();
     }
   };
 
@@ -50,9 +65,10 @@ export default function Home() {
     content: string,
     options: { provider: string; model: string }
   ) => {
-    await sendMessage(content, options, () => {
+    await sendMessage(content, options, (newId) => {
       // Re-fetch conversations list once a new session gets registered in DB
       fetchConversations();
+      router.push(`/?id=${newId}`);
     });
   };
 
@@ -100,3 +116,16 @@ export default function Home() {
     </div>
   );
 }
+
+export default function Home() {
+  return (
+    <Suspense fallback={
+      <div className="flex h-screen w-screen items-center justify-center bg-zinc-950 text-zinc-500">
+        <div className="animate-pulse">Loading TraceLM...</div>
+      </div>
+    }>
+      <HomeContent />
+    </Suspense>
+  );
+}
+
